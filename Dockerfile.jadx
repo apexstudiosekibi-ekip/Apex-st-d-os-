@@ -1,0 +1,6 @@
+# Jadx Docker imajı için Dockerfile.jadx
+FROM openjdk:17-jdk-slim
+WORKDIR /app
+# build sırasında aynı dizine koyacağın jadx-cli.jar'ı kopyala
+COPY jadx-cli.jar /app/jadx-cli.jar
+ENTRYPOINT ["java","-jar","/app/jadx-cli.jar"]

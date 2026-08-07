@@ -1,0 +1,11 @@
+version: "3.8"
+services:
+  backend:
+    build: .
+    image: apk-decompiler-backend
+    ports:
+      - "8000:8000"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock   # backend docker run çağıracaksa gerekli (güvenlik riski)
+      - ./app:/app
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000
